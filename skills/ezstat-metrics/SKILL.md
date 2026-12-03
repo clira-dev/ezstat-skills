@@ -2,7 +2,7 @@
 name: ezstat-metrics
 description: Record and read app metrics with EzStat, a simple hosted metrics API. Use when the user wants to count an event (signups, orders, errors, deploys, agent runs), record a value (latency, queue depth, cost), see or chart how a number changes over time, ask a question about their stats, set a webhook or Slack threshold alert, or migrate StatHat or StatsD-style instrumentation. Works through the EzStat MCP tools when they are connected, or plain curl against api.ezstat.dev.
 license: MIT
-compatibility: Needs network access to api.ezstat.dev (or mcp.ezstat.dev for MCP, which is on paid plans) and an EzStat API key in EZSTAT_API_KEY. curl for the HTTP path; Node.js 18+ only for the local npx MCP server.
+compatibility: Needs network access to api.ezstat.dev (or mcp.ezstat.dev for MCP, which works on every plan, within plan limits) and an EzStat API key in EZSTAT_API_KEY. curl for the HTTP path; Node.js 18+ only for the local npx MCP server.
 metadata:
   homepage: "https://ezstat.dev/?ref=agent-skill"
   docs: "https://ezstat.dev/docs?ref=agent-skill"
@@ -28,7 +28,7 @@ needs no card). Never print the key, commit it, or put it in a URL.
 
 ## 2. Pick the path
 
-1. **MCP tools available?** MCP is on paid plans. If tools named `track_metric`,
+1. **MCP tools available?** MCP works on every plan, within plan limits. If tools named `track_metric`,
    `read_stat`, `list_stats`, `ask_ezstat`, `create_alert`, `list_alerts` or
    `delete_alert` are connected, use them. See [references/mcp-tools.md](references/mcp-tools.md).
 2. **Otherwise use HTTP** with curl or the language's HTTP client, as below.
@@ -97,7 +97,7 @@ For a free-form question across stats ("what spiked yesterday?"), use the
 
 Threshold alerts deliver to a webhook or Slack and are available on the Indie
 plan and above (not on Free). Create and manage them with the MCP tools
-`create_alert`, `list_alerts` and `delete_alert` (MCP is on paid plans), or in
+`create_alert`, `list_alerts` and `delete_alert` (MCP works on every plan, within plan limits), or in
 the dashboard. There is no public alerts REST API.
 Conditions: `above`, `below`, `pct_change`, `heartbeat`, `missing_data`,
 `sustained`. The stat must already exist, and the webhook must be a public
@@ -115,20 +115,96 @@ StatHat-style code keeps working by changing the base URL to
 fields. `/ez` error bodies are `{status, msg}`: a rejection is HTTP 200
 `{"status":"error","msg":"..."}` unless you add `X-EzStat-Strict: 1` (429 when
 the datapoint quota is exceeded). For new code, prefer the v1 routes above
-(v1 errors use `{error: string}`). Migration guide: https://ezstat.dev/migrate/stathat?ref=agent-skill
+(v1 errors use `{error: string}`). Migration guide: https://ezstat.dev/migrate/stathat?
 
-## 7. Instrumenting code
 
-When adding EzStat calls to an app:
-- Send from the server side, never from a browser bundle (the key is a secret).
-- Read the key from `EZSTAT_API_KEY`; add it to `.env.example` without a value.
-- Fire and forget with a short timeout (2 to 5 seconds) so metrics can't slow
-  or break the request path. Log failures; don't raise them to users.
-- Name stats after the event, not the code path (`orders.paid`, not `handler3`).
 
-## Plans (USD, monthly)
 
-Free $0 (no card, 10 stats, 300,000 datapoints/month, 30-day retention, no
-alerts). Indie $19, Pro $49, Scale $99 per month, each with 10,000 stats and
-more datapoints and retention; Pro adds Smart Alerts. Details:
-https://ezstat.dev/pricing?ref=agent-skill
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
