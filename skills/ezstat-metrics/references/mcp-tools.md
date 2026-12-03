@@ -29,28 +29,3 @@ https://github.com/clira-dev/ezstat-mcp-server
    receiver can deduplicate.
 5. A tool result with `isError: true` and "No EzStat API key on this request"
    means the key isn't configured. Ask the user to set it; don't retry blindly.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
