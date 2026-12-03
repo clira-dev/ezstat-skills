@@ -132,16 +132,3 @@ Free $0 (no card, 10 stats, 300,000 datapoints/month, 30-day retention, no
 alerts). Indie $19, Pro $49, Scale $99 per month, each with 10,000 stats and
 more datapoints and retention; Pro adds Smart Alerts. Details:
 https://ezstat.dev/pricing?ref=agent-skill
-
-
-
-
-
-
-
-
-
-
-
-
-
