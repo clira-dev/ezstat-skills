@@ -54,52 +54,9 @@ Free $0 (no card, 10 stats, 300,000 datapoints/month, 30-day retention). Indie $
 ## Links
 
 - Docs: https://ezstat.dev/docs?ref=agent-skill
-- MCP server: https://ezstat.dev/mcp?ref=agent-skill Â· source https://github.com/clira-dev/ezstat-mcp-server (MIT)
+- MCP server: https://ezstat.dev/mcp?ref=agent-skill · source https://github.com/clira-dev/ezstat-mcp-server (MIT)
 - Agent-readable summary: https://ezstat.dev/llms.txt?ref=agent-skill
 
 ## License
 
 MIT
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
