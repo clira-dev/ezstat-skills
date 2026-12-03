@@ -115,86 +115,23 @@ StatHat-style code keeps working by changing the base URL to
 fields. `/ez` error bodies are `{status, msg}`: a rejection is HTTP 200
 `{"status":"error","msg":"..."}` unless you add `X-EzStat-Strict: 1` (429 when
 the datapoint quota is exceeded). For new code, prefer the v1 routes above
-(v1 errors use `{error: string}`). Migration guide: https://ezstat.dev/migrate/stathat?
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+(v1 errors use `{error: string}`). Migration guide: https://ezstat.dev/migrate/stathat?ref=agent-skill
+
+## 7. Instrumenting code
+
+When adding EzStat calls to an app:
+- Send from the server side, never from a browser bundle (the key is a secret).
+- Read the key from `EZSTAT_API_KEY`; add it to `.env.example` without a value.
+- Fire and forget with a short timeout (2 to 5 seconds) so metrics can't slow
+  or break the request path. Log failures; don't raise them to users.
+- Name stats after the event, not the code path (`orders.paid`, not `handler3`).
+
+## Plans (USD, monthly)
+
+Free $0 (no card, 10 stats, 300,000 datapoints/month, 30-day retention, no
+alerts). Indie $19, Pro $49, Scale $99 per month, each with 10,000 stats and
+more datapoints and retention; Pro adds Smart Alerts. Details:
+https://ezstat.dev/pricing?ref=agent-skill
 
 
 
